@@ -7,7 +7,7 @@ Mainsail and Fluidd are **pristine upstream** at pinned versions. macOS support
 lives entirely in small compatibility shims injected at compile time; upstream
 files are never edited (`klipperformac doctor` proves it with `git status`).
 
-![alt text]( https://github.com/ProtonKicker/Klipper-for-Mac/blob/main/screenshots/cli%20-%20oct%203%202026.png )
+![Klipper for Mac — the Printer pane](screenshots/printer.png)
 
 ## Quick start — GUI app
 
@@ -35,8 +35,16 @@ pane, and press Start. Fluidd is at **http://localhost:8081** (Mainsail :8080).
 `printer.cfg` starts as upstream's `generic-rambo.cfg` example — replace it
 with your printer's real config (the Presets picker can import one).
 
-The app includes Printer, Recording, and Settings panes (Recording includes
-camera controls with a live preview in the Camera section when turned on).
+| Recording | Settings |
+|:--:|:--:|
+| ![Recording pane](screenshots/recording.png) | ![Settings pane](screenshots/settings.png) |
+
+**Printer** (top) is the home pane: start/stop the stack, pick the board's
+serial port per `[mcu]` section, and see the dashboard/API addresses.
+**Recording** drives camera capture, timelapse mode and snapshots — with a live
+preview once the camera is on. **Settings** holds the pinned component versions
+and the data-folder location.
+
 **Settings → About** can check for app updates from GitHub Releases and install
 them in-app. When an update is available you can install and restart to finish
 applying it — the restart only happens when the Klipper stack is not running
@@ -77,8 +85,6 @@ compiles universal GUI and camera-helper binaries per arch: **x86_64 targets
 macOS 10.15** and **arm64 targets macOS 11.0** (`-warnings-as-errors`), so API
 floors are enforced by construction. `scripts/verify_bundle.py` checks the app
 and ZIP.
-
-![alt text](https://github.com/ProtonKicker/Klipper-for-Mac/blob/main/screenshots/gui%20-%20oct%2012%202026%20-%202.png)
 
 ## Orca Slicer
 
